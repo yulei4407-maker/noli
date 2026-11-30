@@ -1,11 +1,13 @@
 /* 诺里 · 离线缓存（Service Worker）
    作用：装到手机桌面后，没网也能打开；有网时总是先拿最新版本。
    改了代码以后不用动这里；如果手机上一直看到旧版，把 CACHE 的版本号 +1 再上传。 */
-const CACHE = 'noli-v1';
+const CACHE = 'noli-v2';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './splash.css',
+  './splash.js',
   './app.js',
   './data.js',
   './manifest.json',

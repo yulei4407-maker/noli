@@ -1,0 +1,68 @@
+/* ==========================================================
+   诺里 · 开屏动画
+   小猫一笔一笔画出来 → 眼睛、鼻子弹出 → “诺里 NOLI”浮上来 → 放大柔化消失
+   颜色跟随浅色/深色主题（用 styles.css 里的变量）
+   ========================================================== */
+.splash {
+  position: absolute; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg, #F2F2F7);
+  color: var(--text, #000);
+  transition: opacity .55s cubic-bezier(.3, 0, .2, 1);
+  -webkit-user-select: none; user-select: none;
+  cursor: pointer;
+}
+.splash-inner {
+  display: flex; flex-direction: column; align-items: center;
+  transform: translateY(-5%);
+  transition: transform .6s cubic-bezier(.3, 0, .2, 1), filter .6s cubic-bezier(.3, 0, .2, 1);
+}
+.splash-cat { width: 104px; height: 119px; overflow: visible; }
+.splash-cat .s {
+  fill: none; stroke: currentColor; stroke-width: 7;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: splashDraw .75s cubic-bezier(.65, .05, .3, 1) forwards;
+}
+.splash-cat .s2 { animation-delay: .14s; }
+.splash-cat .s3 { animation-delay: .28s; }
+.splash-cat .eye, .splash-cat .nose {
+  transform-box: fill-box; transform-origin: 50% 50%;
+  transform: scale(0);
+  animation: splashPop .42s cubic-bezier(.3, 1.7, .5, 1) .66s forwards;
+}
+.splash-cat .eye2 { animation-delay: .72s; }
+.splash-cat .nose { animation-delay: .82s; }
+.splash-name {
+  margin-top: 14px;
+  font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1;
+  opacity: 0; transform: translateY(10px);
+  animation: splashRise .55s cubic-bezier(.2, .8, .2, 1) .78s forwards;
+}
+.splash-en {
+  margin-top: 6px;
+  font-size: 12px; font-weight: 600; letter-spacing: .8em; padding-left: .8em;
+  color: var(--text-2, rgba(60, 60, 67, .6));
+  opacity: 0;
+  animation: splashTrack .9s cubic-bezier(.2, .8, .2, 1) .9s forwards;
+}
+@keyframes splashDraw { to { stroke-dashoffset: 0; } }
+@keyframes splashPop { to { transform: scale(1); } }
+@keyframes splashRise { to { opacity: 1; transform: none; } }
+@keyframes splashTrack { to { opacity: 1; letter-spacing: .34em; padding-left: .34em; } }
+
+/* 退场：logo 放大、变模糊，整层淡出，首页从后面浮上来 */
+.splash.out { opacity: 0; pointer-events: none; }
+.splash.out .splash-inner { transform: translateY(-5%) scale(1.14); filter: blur(8px); }
+html.splashing .view { transform: scale(.94); opacity: 0; }
+.view { transition: transform .7s cubic-bezier(.2, .9, .25, 1), opacity .5s ease; }
+
+/* 系统开启“减弱动态效果”时：不画线，直接显示再淡出 */
+@media (prefers-reduced-motion: reduce) {
+  .splash-cat .s { stroke-dashoffset: 0; animation: none; }
+  .splash-cat .eye, .splash-cat .nose { transform: none; animation: none; }
+  .splash-name, .splash-en { opacity: 1; transform: none; animation: none; letter-spacing: normal; }
+  .splash-en { letter-spacing: .34em; padding-left: .34em; }
+  .splash-inner, .splash.out .splash-inner { transform: translateY(-5%); filter: none; transition: none; }
+  html.splashing .view { transform: none; }
+}
